@@ -1,0 +1,29 @@
+{
+  "name": "portfolio-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && vite preview --host 127.0.0.1",
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "node test.mjs",
+    "package": "node package.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@iconify-json/devicon": "^1.2.94",
+    "@iconify-json/logos": "^1.2.21",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.94.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+.ssr/
+dist/
+*.zip
+
+public/
+.env*
+*.pdf
+*.local.*
