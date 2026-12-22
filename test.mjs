@@ -36,12 +36,7 @@ try {
         await page.addInitScript(() => localStorage.setItem("motion", "off"));
         await page.goto(url);
         assert.equal(await find("footer button").count(), 0);
-        const arrow = find(".bottom a svg");
-        assert.ok(
-          await arrow.evaluate((el) =>
-            el.getAnimations().some((a) => a.playState === "running"),
-          ),
-        );
+        assert.equal(await find(".bottom").count(), 0);
         assert.equal(
           await find(".intro").evaluate(
             (el) => getComputedStyle(el).animationName,
@@ -50,7 +45,9 @@ try {
         );
         await page.emulateMedia({ reducedMotion: "reduce" });
         assert.equal(
-          await arrow.evaluate((el) => getComputedStyle(el).animationName),
+          await find(".intro").evaluate(
+            (el) => getComputedStyle(el).animationName,
+          ),
           "none",
         );
         await page.evaluate(() => document.fonts.ready);
@@ -65,7 +62,11 @@ try {
         await layout();
         assert.equal(await find("html").getAttribute("lang"), lang);
         assert.equal(await find("html").getAttribute("data-theme"), theme);
-        assert.equal(await find("h1").innerText(), data.title);
+        const title =
+          lang === "tr" ? "Yazılım Geliştirici" : "Software Developer";
+        assert.equal(await find("h1").innerText(), title);
+        assert.equal(await find("footer small").first().innerText(), title);
+        assert.equal(await page.title(), t.metaTitle);
         assert.ok(
           await find("#projects h2").evaluate(
             (el) => el.getBoundingClientRect().top < innerHeight,
@@ -110,19 +111,27 @@ try {
               document.querySelector("header").getBoundingClientRect().bottom,
           ),
         );
-        assert.equal(await find("#tools li").count(), 17);
-        await click("#stack .pill");
-        assert.equal(await find("#tools li").count(), 18);
-        await click("#stack .pill");
-        assert.equal(await find("#tools li").count(), 17);
-        await find("#tab0").focus();
-        await page.keyboard.press("ArrowRight");
-        assert.equal(await find("#tools li").count(), 4);
-        for (const [i, g] of data.technologies.entries()) {
-          await click("#tab" + (i + 1));
-          assert.deepEqual(await find("#tools li").allTextContents(), g.items);
-          await layout();
-        }
+        assert.equal(
+          await find("#stack button,#stack h3,#stack [role=tablist]").count(),
+          0,
+        );
+        assert.deepEqual(
+          await find("#tools li").allTextContents(),
+          data.technologies,
+        );
+        assert.equal(data.technologies.length, 16);
+        assert.ok(data.technologies.includes("Claude"));
+        assert.ok(
+          await find("#tools li").evaluateAll((items) =>
+            items.every(
+              (el) =>
+                el.offsetHeight > 0 &&
+                el.scrollWidth <= el.clientWidth &&
+                el.querySelector("img").naturalWidth > 0,
+            ),
+          ),
+        );
+        await layout();
         await click(".theme");
         const other = theme === "dark" ? "light" : "dark";
         await page.waitForFunction(

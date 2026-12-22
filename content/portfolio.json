@@ -1,6 +1,5 @@
 {
   "name": "Portfolio",
-  "title": "Software Developer",
   "origin": "https://example.org",
   "projects": [
     {
@@ -9,48 +8,22 @@
     }
   ],
   "technologies": [
-    {
-      "id": "languages",
-      "tr": "Diller",
-      "en": "Languages",
-      "items": ["C#", "TypeScript", "Python", "Solidity"]
-    },
-    {
-      "id": "backend",
-      "tr": "Arka uç",
-      "en": "Backend",
-      "items": ["ASP.NET Core", "REST API", "EF Core"]
-    },
-    {
-      "id": "frontend",
-      "tr": "Ön yüz",
-      "en": "Frontend",
-      "items": ["React", "Vite", "Web3.js"]
-    },
-    {
-      "id": "data",
-      "tr": "Veri tabanı",
-      "en": "Database",
-      "items": ["PostgreSQL"]
-    },
-    {
-      "id": "automation",
-      "tr": "Otomasyon",
-      "en": "Automation",
-      "items": ["OpenRPA", "Excel"]
-    },
-    {
-      "id": "tools",
-      "tr": "Geliştirme araçları",
-      "en": "Developer tools",
-      "items": ["Git", "GitHub", "Docker"]
-    },
-    {
-      "id": "ai",
-      "tr": "Yapay zekâ araçları",
-      "en": "AI tools",
-      "items": ["Codex", "OpenCode"]
-    }
+    "C#",
+    "TypeScript",
+    "Python",
+    "Solidity",
+    "ASP.NET Core",
+    "REST API",
+    "React",
+    "Vite",
+    "PostgreSQL",
+    "OpenRPA",
+    "Git",
+    "GitHub",
+    "Docker",
+    "Codex",
+    "OpenCode",
+    "Claude"
   ],
   "locales": {
     "tr": {
@@ -65,16 +38,12 @@
         "greeting": "Portföy şablonu",
         "tagline": "İki dil, tek sayfa.",
         "intro": "Projeler ve teknoloji araçları için iki dilli şablon.",
-        "projects": "Projelerim",
-        "scroll": "Aşağı kaydır"
+        "projects": "Projelerim"
       },
       "projects": "Projelerim",
       "about": "Hakkımda",
       "bio": ["Bu bölümü kendi tanıtım metninizle düzenleyin."],
       "stack": "Kullandığım teknolojiler",
-      "all": "Tümü",
-      "showAll": "Tümünü göster",
-      "showLess": "Daha az göster",
       "top": "Başa dön",
       "dark": "Koyu tema",
       "light": "Açık tema",
@@ -83,7 +52,8 @@
       "menuOpen": "Menüyü aç",
       "menuClose": "Menüyü kapat",
       "skip": "İçeriğe geç",
-      "language": "Dil"
+      "language": "Dil",
+      "title": "Yazılım Geliştirici"
     },
     "en": {
       "metaTitle": "Portfolio template",
@@ -97,16 +67,12 @@
         "greeting": "Portfolio template",
         "tagline": "Two languages, one page.",
         "intro": "A bilingual template for projects and tools.",
-        "projects": "Selected projects",
-        "scroll": "Scroll down"
+        "projects": "Selected projects"
       },
       "projects": "Selected projects",
       "about": "About me",
       "bio": ["Customize this section with your introduction."],
       "stack": "The tools I use",
-      "all": "All",
-      "showAll": "Show all",
-      "showLess": "Show less",
       "top": "Back to top",
       "dark": "Dark theme",
       "light": "Light theme",
@@ -115,7 +81,8 @@
       "menuOpen": "Open menu",
       "menuClose": "Close menu",
       "skip": "Skip to content",
-      "language": "Language"
+      "language": "Language",
+      "title": "Software Developer"
     }
   }
 }

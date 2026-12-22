@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { zipSync, unzipSync } from "fflate";
 import assert from "node:assert/strict";
+import data from "./content/portfolio.json" with { type: "json" };
 const entries = {};
 
 for (const file of await readdir("dist", {
@@ -19,8 +20,11 @@ for (const file of await readdir("dist", {
   );
   entries[key] = await readFile(path);
 }
-for (const path of ["index.html", "en/index.html"])
-  assert.ok(entries[path].toString().includes("<h1>Software Developer</h1>"));
+for (const [path, locale] of [
+  ["index.html", data.locales.tr],
+  ["en/index.html", data.locales.en],
+])
+  assert.ok(entries[path].toString().includes("<h1>" + locale.title + "</h1>"));
 
 const name = "site.zip";
 await writeFile(name, zipSync(entries, { level: 9 }));

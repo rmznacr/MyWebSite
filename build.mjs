@@ -26,8 +26,7 @@ for (const font of ["manrope", "cormorant-garamond"])
     "node_modules/@fontsource-variable/" + font + "/LICENSE",
     "dist/licenses/" + font + ".txt",
   );
-for (const file of ["openrpa.png", "excel.svg"])
-  await copyFile(file, "dist/icons/" + file);
+await copyFile("openrpa.png", "dist/icons/openrpa.png");
 for (const name of [
   "csharp",
   "typescript",
@@ -35,14 +34,13 @@ for (const name of [
   "solidity",
   "dotnetcore",
   "rest",
-  "entityframeworkcore",
   "react",
   "vitejs",
-  "web3js",
   "postgresql",
   "git",
   "github",
   "docker",
+  "claude",
   "codex",
   "opencode-icon",
 ]) {

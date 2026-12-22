@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown,
   ArrowDownRight,
   ArrowUp,
   ArrowUpRight,
@@ -8,16 +7,15 @@ import {
   Moon,
   Menu,
   X,
-  ChevronDown,
 } from "lucide-react";
 import source from "../content/portfolio.json";
 
 type Lang = "tr" | "en";
 type Local<T> = Record<Lang, T>;
 type Locale = typeof source.locales.tr;
-type Portfolio = Record<"name" | "title" | "origin", string> & {
+type Portfolio = Record<"name" | "origin", string> & {
   projects: { name: string; href: string }[];
-  technologies: (Local<string> & { id: string; items: string[] })[];
+  technologies: string[];
   locales: Local<Locale>;
 };
 const data: Portfolio = source;
@@ -28,16 +26,14 @@ const icons: Record<string, string> = {
   Solidity: "solidity",
   "ASP.NET Core": "dotnetcore",
   "REST API": "rest",
-  "EF Core": "entityframeworkcore",
   React: "react",
   Vite: "vitejs",
-  "Web3.js": "web3js",
   PostgreSQL: "postgresql",
   OpenRPA: "openrpa",
-  Excel: "excel",
   Git: "git",
   GitHub: "github",
   Docker: "docker",
+  Claude: "claude",
   Codex: "codex",
   OpenCode: "opencode-icon",
 };
@@ -163,88 +159,23 @@ function About({ t }: { t: Locale }) {
     </section>
   );
 }
-function Stack({ lang, t }: { lang: Lang; t: Locale }) {
-  const [index, select] = useState(0);
-  const [expanded, expand] = useState(false);
-  const groups = data.technologies;
-  const tabs = [t.all, ...groups.map((g) => g[lang])];
-  function change(i: number) {
-    select(i);
-    expand(false);
-  }
+function Stack({ t }: { t: Locale }) {
   return (
     <section id="stack">
       <h2>{t.stack}</h2>
-      <div className="tabs" role="tablist" aria-label={t.stack}>
-        {tabs.map((label, i) => (
-          <button
-            key={label}
-            role="tab"
-            id={"tab" + i}
-            aria-controls="tools"
-            aria-selected={index === i}
-            tabIndex={index === i ? 0 : -1}
-            onClick={() => change(i)}
-            onKeyDown={(e) => {
-              const next = (
-                {
-                  ArrowRight: i + 1,
-                  ArrowLeft: i - 1,
-                  Home: 0,
-                  End: tabs.length - 1,
-                } as Record<string, number>
-              )[e.key];
-              if (next === undefined) return;
-              e.preventDefault();
-              const n = (next + tabs.length) % tabs.length;
-              change(n);
-              document.getElementById("tab" + n)?.focus();
-            }}
-          >
-            {label}
-          </button>
+      <ul id="tools">
+        {data.technologies.map((item) => (
+          <li key={item}>
+            <img
+              alt=""
+              src={
+                "/icons/" + icons[item] + (item === "OpenRPA" ? ".png" : ".svg")
+              }
+            />
+            {item}
+          </li>
         ))}
-      </div>
-      <div
-        id="tools"
-        tabIndex={0}
-        role="tabpanel"
-        aria-labelledby={"tab" + index}
-      >
-        {(index ? [groups[index - 1]] : groups).map((g) => (
-          <div key={g.id}>
-            <h3>{g[lang]}</h3>
-            <ul>
-              {g.items
-                .slice(0, index || expanded ? undefined : 3)
-                .map((item) => (
-                  <li key={item}>
-                    <img
-                      alt=""
-                      src={
-                        "/icons/" +
-                        icons[item] +
-                        (item === "OpenRPA" ? ".png" : ".svg")
-                      }
-                    />
-                    {item}
-                  </li>
-                ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      {!index && (
-        <button
-          className="pill"
-          aria-controls="tools"
-          aria-expanded={expanded}
-          onClick={() => expand(!expanded)}
-        >
-          {expanded ? t.showLess : t.showAll}
-          <ChevronDown />
-        </button>
-      )}
+      </ul>
     </section>
   );
 }
@@ -255,7 +186,7 @@ function Footer({ t }: { t: Locale }) {
         <Logo />
         <div>
           {data.name}
-          <small>{data.title}</small>
+          <small>{t.title}</small>
         </div>
         <nav>
           <Links t={t} />
@@ -298,7 +229,7 @@ export default function App({ lang }: { lang: Lang }) {
                 h.greeting
               )}
             </div>
-            <h1>{data.title}</h1>
+            <h1>{t.title}</h1>
             <em>{h.tagline}</em>
             <p>{h.intro}</p>
             <div className="actions">
@@ -307,12 +238,6 @@ export default function App({ lang }: { lang: Lang }) {
                 <ArrowDownRight />
               </a>
             </div>
-          </div>
-          <div className="row bottom">
-            <a href="#projects">
-              {h.scroll}
-              <ArrowDown />
-            </a>
           </div>
         </div>
         <section id="projects">
@@ -330,7 +255,7 @@ export default function App({ lang }: { lang: Lang }) {
           ))}
         </section>
         <About t={t} />
-        <Stack t={t} lang={lang} />
+        <Stack t={t} />
       </main>
       <Footer t={t} />
     </div>
